@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For Mauliany 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #ffc1cc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  max-width: 320px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d88;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+
+#page2, #page3, #joke {
+  display: none;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2>Welcome 👀</h2>
+  <p>
+    Ada sesuatu spesial buat lo hari ini...<br><br>
+    pencet dulu tombol di bawah 👇
+  </p>
+  <button onclick="showJoke()">Masuk 🎁</button>
+
+  <div id="joke">
+    <p>
+      ituji mau kubilang sudahmi 😆<br><br>
+      eh tapi jangan kemana-mana dulu,<br>
+      lanjut aja 👀
+    </p>
+    <button onclick="nextPage(1)">Serius ➡️</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+  <h3>🎉 Happy 15th Birthday! 🎉</h3>
+  <p>
+    HAPPY BIRTHDAY 🙌
+
+sweet fifteen ( tua na mi e )    
+                   
+Semoga di umurnya yang sudah setua ini banyak hal baik yang datang ke hidupnya,tercapai mimpi"nya, tidak cengeng lagi,tambah sering makan ( bukan makan eskrim ),banyak temannya, tidak suka teriak",jadi anak berbakti,sehat selalu,panjang umur,tetap menjadi orang baik.Yaa semua doa yang baik buat kau
+
+Makasih ya udah selalu ada sejauh ini,
+entah itu buat hal kecil atau hal yang lebih serius.
+
+Sekali lagi, happy birthday 🎉
+semoga hari ini dan hari-hari ke depan penuh hal baik buat u.
+  </p>
+  <button onclick="nextPage(2)">Lanjut ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card" id="page3">
+  <h2>✨ One more thing ✨</h2>
+  <p>
+    Hanya mo bilang
+
+enjoy ur spesial day,take in every moment, dont stress about anything, just have fun, laugh a lot,and make today one of ur happiest day😁😁
+  </p>
+</div>
+
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function showJoke() {
+  document.getElementById("joke").style.display = "block";
+}
+
+function nextPage(page) {
+  if (page === 1) {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+    document.getElementById("bgm").play();
+    confetti();
+  } else if (page === 2) {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+  }
+}
+
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    c.style.background = randomColor();
+    document.body.appendChild(c);
+  }
+}
+
+function randomColor() {
+  const colors = ["#ff4d88","#ffffff","#ffd1dc","#ff85a2"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+</script>
+
+</body>
+</html>
